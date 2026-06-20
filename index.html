@@ -126,6 +126,7 @@
             justify-content: center;
             gap: 0.4rem;
             margin-bottom: 1.25rem;
+            overflow-wrap: break-word;
         }
 
         /* Bio from Google AI */
@@ -137,6 +138,7 @@
             margin: 0 auto;
             padding: 0 0.25rem;
             text-align: center;
+            overflow-wrap: break-word;
         }
 
         /* Links Section */
@@ -240,6 +242,26 @@
         .delay-1 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.1s; }
         .delay-2 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s; }
         .delay-3 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s; }
+
+        @media (max-width: 420px) {
+            .container { padding: 1.75rem 1rem; }
+            .link-card { padding: 1rem 1.15rem; }
+            .bio { font-size: 0.75rem; }
+            .institution { font-size: 0.75rem; flex-wrap: wrap; }
+            .link-title { font-size: 0.9rem; }
+            .link-desc { font-size: 0.7rem; }
+            h1 { font-size: 1.3rem; }
+            .title { font-size: 0.85rem; }
+        }
+
+        @media (max-width: 360px) {
+            body { padding: 8px; }
+            .container { padding: 1.25rem 0.75rem; }
+            .link-card { padding: 0.85rem 0.9rem; }
+            .link-icon { width: 34px; height: 34px; font-size: 1rem; margin-right: 0.75rem; }
+            .bio { font-size: 0.7rem; }
+            .avatar-container { width: 76px; height: 76px; }
+        }
     </style>
 </head>
 <body>
