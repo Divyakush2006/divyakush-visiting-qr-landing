@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divyakush Punjabi | AI & ML Engineer</title>
+    <!-- Google Fonts: Inter for an ultra-clean, modern corporate look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-family='Inter,Arial,sans-serif' font-size='18' font-weight='700' fill='%23fff' text-anchor='middle'%3EDP%3C/text%3E%3C/svg%3E">
+    
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #2563eb;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --card-border: rgba(226, 232, 240, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html, body { height: 100%; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding: 16px;
+        }
+
+        /* Ambient Corporate Background Effect */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.03) 0%, rgba(248, 250, 252, 0) 50%);
+            animation: pulse 15s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 2.5rem 1.5rem;
+            z-index: 1;
+            margin: 0 auto;
+        }
+
+        /* Profile Header */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            border: 1px solid var(--card-border);
+            position: relative;
+            z-index: 2;
+        }
+
+        .status-dot {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 16px;
+            height: 16px;
+            background-color: #10b981;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .institution {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Bio from Google AI */
+        .bio {
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            max-width: 370px;
+            margin: 0 auto;
+            padding: 0 0.25rem;
+            text-align: center;
+        }
+
+        /* Links Section */
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .link-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            border-color: rgba(37, 99, 235, 0.3);
+            background: #ffffff;
+        }
+
+        .link-icon {
+            font-size: 1.25rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            border-radius: 10px;
+            color: var(--accent);
+            margin-right: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .link-card:hover .link-icon {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .link-content {
+            flex: 1;
+        }
+
+        .link-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .link-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .link-arrow {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            transition: transform 0.3s ease;
+        }
+
+        .link-card:hover .link-arrow {
+            transform: translateX(4px);
+            color: var(--accent);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            opacity: 0;
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.6s;
+        }
+
+        /* Staggered Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.1s; }
+        .delay-2 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s; }
+        .delay-3 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s; }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <div class="container">
+        <!-- Profile Header -->
+        <header class="header">
+            <div class="avatar-container">
+                <img class="avatar" src="profile.jpg" alt="Divyakush Punjabi">
+                <div class="status-dot" title="Available for Networking"></div>
+            </div>
+            <h1>Divyakush Punjabi</h1>
+            <p class="title">AI & ML Engineer</p>
+            <p class="institution"><i class="fa-solid fa-graduation-cap"></i> IIT Ropar · AI &nbsp;|&nbsp; VIT Vellore · Computer Science</p>
+            
+            <!-- Google AI Search Result Summary -->
+            <p class="bio">
+                Full Stack | AI/ML | Lead Software Engineer @LMx Labs | Intern @GovernAI | 2x Hackathon Finalist | NEC AIR-140 @ E-Cell, IIT Bombay | SIH &#39;25 Shortlisted | EY Techathon &#39;25 Shortlisted | IIT Ropar &#39;26 | VIT Vellore &#39;28
+            </p>
+        </header>
+
+        <!-- Interactive Links Grid -->
+        <main class="links-grid">
+            
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com/in/divyakush-punjabi/" target="_blank" rel="noopener" class="link-card delay-1">
+                <div class="link-icon">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+                <div class="link-content">
+                    <h2 class="link-title">LinkedIn</h2>
+                    <p class="link-desc">Professional Network & Endorsements</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <!-- Professional Profile -->
+            <a href="https://divyakush2006.github.io/divyakush-resume/" target="_blank" rel="noopener" class="link-card delay-2">
+                <div class="link-icon">
+                    <i class="fa-regular fa-id-badge"></i>
+                </div>
+                <div class="link-content">
+                    <h2 class="link-title">Professional Portfolio</h2>
+                    <p class="link-desc">Resume, Achievements & Highlights</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/divyakush2006" target="_blank" rel="noopener" class="link-card delay-3">
+                <div class="link-icon">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+                <div class="link-content">
+                    <h2 class="link-title">GitHub</h2>
+                    <p class="link-desc">Repositories & Architecture Code</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+        </main>
+
+        <!-- Minimal Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Divyakush Punjabi. All rights reserved.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
